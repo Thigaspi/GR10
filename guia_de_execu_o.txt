@@ -1,0 +1,105 @@
+====================================================================
+COMO EXECUTAR O GERADOR DE MÚSICA
+====================================================================
+
+IMPORTANTE ANTES DE COMEÇAR:
+Este projeto funciona como um pacote Python. Por isso, todos os
+comandos abaixo devem ser rodados na PASTA EXTERNA (a pasta que
+contém a pasta "gerador_musica" dentro dela), e NUNCA de dentro da
+pasta "gerador_musica".
+
+Exemplo da estrutura correta:
+  PastaDoProjeto/            <-- Abra o terminal AQUI
+  └── gerador_musica/
+      ├── main.py
+      ├── aplicacao/
+      ├── apresentacao/
+      ├── dominio/
+      └── infraestrutura/
+
+
+====================================================================
+PARTE 1: EXECUTANDO PELA PRIMEIRA VEZ (CONFIGURAÇÃO INICIAL)
+====================================================================
+
+Você só precisa fazer estes passos uma única vez no computador.
+
+--- NO WINDOWS 11 ---
+
+1. Abra a pasta externa (onde está a pasta "gerador_musica") no
+   Explorador de Arquivos.
+2. Clique com o botão direito em um espaço vazio da pasta e escolha
+   "Abrir no Terminal".
+3. Crie um ambiente virtual isolado para o projeto:
+   python -m venv .venv
+
+4. Ative o ambiente virtual:
+   .venv\Scripts\Activate.ps1
+
+   * Nota: Se o PowerShell der erro vermelho dizendo que a execução
+     de scripts está desabilitada, rode o comando abaixo e tente
+     ativar novamente:
+     Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+
+   * Como saber se funcionou: vai aparecer (.venv) em verde no
+     começo da linha do terminal.
+
+5. Atualize o instalador e instale as duas bibliotecas necessárias:
+   python -m pip install --upgrade pip
+   pip install pygame-ce midiutil
+
+   * Usamos "pygame-ce" em vez de "pygame" porque ele já vem
+     pronto para versões recentes do Python (como Python 3.14 e
+     3.15) sem precisar compilar nada no Windows.
+
+6. Execute o programa:
+   python -m gerador_musica.main
+
+
+--- NO LINUX (UBUNTU/DEBIAN) OU MACOS ---
+
+1. Instale os pacotes de sistema caso ainda não tenha (no Linux):
+   sudo apt update
+   sudo apt install python3-tk python3-venv libportmidi-dev timidity
+
+2. No terminal, dentro da pasta externa de "gerador_musica", crie e
+   ative o ambiente virtual:
+   python3 -m venv .venv
+   source .venv/bin/activate
+
+3. Instale as bibliotecas Python:
+   pip install pygame-ce midiutil
+
+4. Execute o programa:
+   python3 -m gerador_musica.main
+
+
+====================================================================
+PARTE 2: EXECUTANDO NAS PRÓXIMAS VEZES (USO DIÁRIO)
+====================================================================
+
+Depois que tudo já foi instalado uma vez, NÃO precisa criar o
+ambiente nem instalar as bibliotecas de novo.
+
+1. Abra o terminal na pasta externa (que contém "gerador_musica").
+2. Ative o ambiente virtual:
+   - No Windows:    .venv\Scripts\Activate.ps1
+   - No Linux/Mac:  source .venv/bin/activate
+3. Rode o programa:
+   python -m gerador_musica.main
+
+
+====================================================================
+PROBLEMAS COMUNS E SOLUÇÕES RÁPIDAS
+====================================================================
+
+- Erro "ModuleNotFoundError: No module named 'gerador_musica'":
+  Você entrou dentro da pasta "gerador_musica" no terminal. Digite
+  "cd .." para voltar um nível e rode "python -m gerador_musica.main"
+  de novo.
+
+- Aviso "Áudio indisponível" ao abrir a janela:
+  Algum outro programa está ocupando o driver MIDI do sistema (ou
+  não há sintetizador MIDI ativo). O programa continuará funcionando
+  normalmente para desenhar a partitura e salvar arquivos .mid,
+  apenas sem tocar o som ao vivo.

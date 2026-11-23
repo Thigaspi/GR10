@@ -1,0 +1,11 @@
+Ambiente Python e Interface Gráfica (tkinter)Versão do Python (3.8 ou superior): O código utiliza typing.Protocol para definir contratos de infraestrutura (portas.py) e from __future__ import annotations para anotações de tipo modernas em todos os módulos. Funciona em qualquer Python a partir do 3.8 (incluindo 3.12, 3.13, 3.14 e 3.15).   
+Suporte ao tkinter: A interface e o desenho da partitura dependem diretamente de tkinter, filedialog e messagebox.   
+Windows e macOS: Já vem instalado junto com o instalador oficial do Python (basta manter a opção tcl/tk marcada).
+Linux (Debian/Ubuntu/Fedora): Geralmente precisa ser instalado à parte via gerenciador de pacotes (ex.: sudo apt install python3-tk).
+
+O tkinter foi escolhido porque faz parte da biblioteca padrão do Python (zero instalação externa), já entrega um componente de desenho vetorial (tk.Canvas) suficiente para a partitura e mantém o projeto leve e compatível com qualquer versão do interpretador.
+
+O projeto exige apenas duas dependências de terceiros:pygame-ce (recomendado) ou pygame: O MotorAudioPygame utiliza exclusivamente os módulos pygame e pygame.midi para tocar notas em tempo real.   Por que preferir pygame-ce: O Pygame Community Edition mantém exatamente os mesmos nomes de importação (import pygame.midi), mas publica pacotes pré-compilados (wheels) rapidamente para versões mais novas do Python (como o Python 3.15), evitando que o pip tente compilar bibliotecas em C do zero na máquina do usuário.   
+midiutil: Utilizado pelo ExportadorMIDI (from midiutil import MIDIFile) para gerar os arquivos .mid. É escrito em Python puro e instala sem compilação em qualquer sistema operacional.
+
+ 

@@ -1,0 +1,303 @@
+====================================================================
+
+GUIA RÁPIDO: COMO USAR O GERADOR DE MÚSICA (4 VOZES)
+
+====================================================================
+
+
+
+A tela funciona assim:
+
+1. Em cima fica a caixa de texto onde você escreve a música. Ela já
+
+   abre com um exemplo pronto para testar.
+
+2. No meio ficam os botões de controle.
+
+3. Embaixo fica o painel escuro da partitura, onde as notas aparecem
+
+   desenhadas conforme você toca.
+
+
+
+
+
+--------------------------------------------------------------------
+
+1. OS BOTÕES DA TELA
+
+--------------------------------------------------------------------
+
+
+
+- ▶ Tocar: Lê tudo o que você escreveu, desenha na partitura e toca
+
+  o som na hora. Se não houver nenhuma nota válida no texto, ele
+
+  avisa na tela.
+
+- ◀ Tocar Reverso: Faz a mesma coisa, mas toca a sua música inteira
+
+  de trás para frente.
+
+- ■ Parar: Corta o som na hora e silencia todos os instrumentos.
+
+- Exportar MIDI: Salva a sua criação em um arquivo .mid no seu
+
+  computador. Funciona mesmo se o seu PC não estiver tocando áudio
+
+  ao vivo.
+
+- Carregar TXT / Salvar TXT: Serve para abrir arquivos de texto com
+
+  músicas já prontas ou guardar o que você escreveu para continuar
+
+  depois.
+
+
+
+
+
+--------------------------------------------------------------------
+
+2. COMO FUNCIONAM AS 4 VOZES (POLIFONIA)
+
+--------------------------------------------------------------------
+
+
+
+CADA LINHA DE TEXTO É UMA VOZ.
+
+Todas as linhas tocam juntas, ao mesmo tempo, como se fossem quatro
+
+músicos lendo suas próprias partituras.
+
+
+
+Por padrão, cada linha já começa configurada com um instrumento,
+
+uma altura (oitava), um volume e uma cor na partitura:
+
+
+
+  Linha 1 (Voz 0) -> Cravo            | Oitava 6 | Vol 100 | Azul
+
+  Linha 2 (Voz 1) -> Órgão de Palheta | Oitava 5 | Vol 80  | Verde
+
+  Linha 3 (Voz 2) -> Piano            | Oitava 4 | Vol 60  | Vermelho
+
+  Linha 4 (Voz 3) -> Corne Inglês     | Oitava 3 | Vol 40  | Roxo
+
+
+
+Observações importantes:
+
+- Linhas totalmente em branco são ignoradas.
+
+- Se escrever uma 5ª linha, ela recomeça o ciclo e pega a
+
+  configuração da Voz 0 (e assim por diante).
+
+
+
+
+
+--------------------------------------------------------------------
+
+3. COMO ESCREVER SUA MÚSICA (SINTAXE)
+
+--------------------------------------------------------------------
+
+
+
+O programa lê cada linha da esquerda para a direita, caractere por
+
+caractere. Veja o que cada símbolo faz:
+
+
+
+A) ATRASO NO INÍCIO DA LINHA: [n]
+
+   Se você colocar um número entre colchetes bem no começo da linha
+
+   (ex: [4]), aquela voz vai esperar 4 tempos em silêncio antes de
+
+   entrar. Muito útil para fazer entradas em cânone ou esperar a
+
+   melodia principal começar.
+
+
+
+B) AS NOTAS MUSICAIS: C, D, E, F, G, A, B
+
+   Devem ser sempre MAIÚSCULAS (Dó, Ré, Mi, Fá, Sol, Lá, Si).
+
+
+
+C) SUSTENIDO E BEMOL: # ou b
+
+   Coloque logo depois da nota. Exemplo: F# (Fá sustenido) ou Bb
+
+   (Si bemol).
+
+
+
+D) DURAÇÃO DA NOTA: :1 até :7
+
+   Coloque dois-pontos e um número logo após a nota (ex: C:2 ou
+
+   F#:4). Se você não colocar nada, a nota dura 1 tempo por padrão.
+
+
+
+     :1 -> 4 tempos     (bem longa / semibreve)
+
+     :2 -> 2 tempos     (mínima)
+
+     :3 -> 1 tempo      (padrão / semínima)
+
+     :4 -> 0.5 tempo    (rápida / colcheia)
+
+     :5 -> 0.25 tempo   (bem rápida / semicolcheia)
+
+     :6 -> 0.125 tempo  (fusa)
+
+     :7 -> 0.0625 tempo (semifusa)
+
+
+
+E) PAUSAS (SILÊNCIO): letras minúsculas de 'a' até 'g'
+
+   Qualquer letra minúscula entre a, b, c, d, e, f ou g cria uma
+
+   pausa de 1 tempo naquela voz.
+
+
+
+F) REPETIR A ÚLTIMA NOTA: outras letras do alfabeto
+
+   Qualquer outra letra (como H, R, x, z) repete a última nota que
+
+   tocou naquela linha por mais 1 tempo. Se vier depois de uma pausa,
+
+   prolonga o silêncio por 1 tempo.
+
+
+
+G) COMANDOS DE EXPRESSÃO E TROCA DE INSTRUMENTO
+
+   - Espaço (' '): Dobra o volume atual da voz (até o máximo de 127).
+
+     *Cuidado com muitos espaços seguidos se não quiser o som no talo!*
+
+   - ? : Sobe 1 oitava naquela voz (se passar da oitava 9, volta para
+
+         a oitava original da linha).
+
+   - V (maiúsculo): Desce 1 oitava naquela voz (até o mínimo de 0).
+
+   - > : Aumenta a velocidade (andamento) em +10 BPM.
+
+   - < : Diminui a velocidade (andamento) em -10 BPM.
+
+     *Nota: O programa começa em 120 BPM. Diferente dos outros
+
+     comandos, '>' e '<' mudam o ritmo da música INTEIRA!*
+
+
+
+   Atalhos para trocar de instrumento no meio da linha:
+
+   - !               -> Muda para Guitarra
+
+   - ;               -> Muda para Dulcimer
+
+   - ,               -> Muda para Steel Drums
+
+   - O, o, I, i, U, u -> Muda para Violino (Fiddle)
+
+   - Números soltos (0 a 9, sem ':' antes):
+
+       * Número PAR: soma esse valor ao número do instrumento atual.
+
+       * Número ÍMPAR: troca para Dulcimer.
+
+
+
+DICA DE ORGANIZAÇÃO:
+
+Caracteres que não são comandos — como barra vertical '|' ou hífen
+
+'-' — são ignorados sem gastar tempo.
+
+
+
+
+
+--------------------------------------------------------------------
+
+4. ENTENDENDO A PARTITURA NA TELA
+
+--------------------------------------------------------------------
+
+
+
+Quando você aperta Tocar, os blocos coloridos aparecem no quadro
+
+escuro de baixo:
+
+- As 5 linhas de cima representam a Clave de Sol (notas mais agudas).
+
+- As 5 linhas de baixo representam a Clave de Fá (notas mais graves).
+
+- A linha tracejada bem no meio marca o Dó Central (C4).
+
+- Quanto mais alto o bloquinho, mais aguda é a nota; quanto mais
+
+  comprido, maior a duração dela. Se a música ficar comprida, use a
+
+  barra de rolagem na parte de baixo para acompanhar.
+
+
+
+
+
+--------------------------------------------------------------------
+
+5. EXEMPLO PRÁTICO PARA VOCÊ COPIAR E TESTAR
+
+--------------------------------------------------------------------
+
+
+
+Apague o texto da tela, cole as 4 linhas abaixo e clique em ▶ Tocar:
+
+
+
+[0] ! C:3 E:3 G:3 | ? C:2 a B:4 A:4 | G:1
+
+[2] C:2 G:2 | A:2 F:2 | C:1
+
+[4] > > o E:4 F#:4 G:3 G:3 | A:3 B:3 ? C:1
+
+[6] V C:1 | F:1 | C:1
+
+
+
+O que acontece nesse exemplo:
+
+- A Linha 1 começa na hora (tempo 0), troca para Guitarra (!), toca
+
+  um arpejo, sobe uma oitava (?) e faz uma pausa ('a') antes de
+
+  fechar.
+
+- A Linha 2 entra 2 tempos depois ([2]) fazendo a base no Órgão.
+
+- A Linha 3 entra no tempo 4, acelera a música em +20 BPM (> >),
+
+  muda para Violino ('o') e faz uma frase mais rápida.
+
+- A Linha 4 entra no tempo 6, desce uma oitava (V) e segura os
+
+  graves no Corne Inglês.
